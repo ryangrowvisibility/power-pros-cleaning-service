@@ -1,26 +1,54 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-display: "Raleway", system-ui, sans-serif;
+  --font-body: "Jost", system-ui, sans-serif;
+
+  /* Clean professional palette — fresh azure + deep navy */
+  --color-navy-950: oklch(0.18 0.055 237);
+  --color-navy-900: oklch(0.22 0.055 237);
+  --color-navy-800: oklch(0.28 0.050 237);
+  --color-navy-700: oklch(0.36 0.045 237);
+  --color-navy-600: oklch(0.42 0.040 237);
+
+  --color-azure-400: oklch(0.62 0.18 228);
+  --color-azure-500: oklch(0.52 0.18 228);
+  --color-azure-600: oklch(0.44 0.17 228);
+
+  --color-clean-50: oklch(0.99 0.003 220);
+  --color-clean-100: oklch(0.96 0.006 220);
+  --color-clean-200: oklch(0.93 0.009 222);
+
+  --color-gold-500: oklch(0.70 0.14 78);
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
+html,
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: oklch(0.99 0.003 220) !important;
+  font-family: "Jost", system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: oklch(0.20 0.050 237);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
